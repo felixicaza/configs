@@ -9,15 +9,9 @@ import { selectPresetConfigs } from './utils/selectPresetConfigs.ts'
 export function felixicaza(options: Options = {}, userConfigs: readonly UserConfig[] = []): OxfmtConfig {
   const resolved = { ...defaultOptions, ...options }
   const selected = selectPresetConfigs(resolved)
-  const normalizedUserConfigs = userConfigs as OxfmtConfig[]
+  const normalizedUserConfigs = userConfigs
 
-  return composeConfig(
-    {
-      ignorePatterns: GLOB_EXCLUDE
-    },
-    ...selected,
-    ...normalizedUserConfigs
-  )
+  return composeConfig({ ignorePatterns: GLOB_EXCLUDE }, ...selected, ...normalizedUserConfigs)
 }
 
 export const felixicazaConfig: OxfmtConfig = felixicaza()

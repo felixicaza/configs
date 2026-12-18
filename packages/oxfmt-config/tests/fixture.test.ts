@@ -50,7 +50,7 @@ runWithConfig(
     trailingComma: 'all',
     arrowParens: 'avoid',
     bracketSameLine: false
-  } as OxfmtConfig
+  }
 )
 
 function runWithConfig(name: string, options: Options, ...userConfigs: OxfmtConfig[]): void {
