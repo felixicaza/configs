@@ -15,5 +15,5 @@ function composeTwo(accumulator: UserConfig, config: UserConfig): UserConfig {
 }
 
 export function composeConfig(...configs: UserConfig[]): UserConfig {
-  return configs.reduce(composeTwo, {} as UserConfig)
+  return configs.reduce(composeTwo, {})
 }

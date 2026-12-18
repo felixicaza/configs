@@ -13,13 +13,10 @@ function composeTwo(accumulator: OxfmtConfig, config: OxfmtConfig): OxfmtConfig 
     ...accumulator,
     ...config,
     overrides: [...(accumulator.overrides ?? []), ...(config.overrides ?? [])],
-    ignorePatterns: mergeIgnorePatterns(
-      accumulator.ignorePatterns as string[] | undefined,
-      config.ignorePatterns as string[] | undefined
-    )
+    ignorePatterns: mergeIgnorePatterns(accumulator.ignorePatterns, config.ignorePatterns)
   }
 }
 
 export function composeConfig(...configs: OxfmtConfig[]): OxfmtConfig {
-  return configs.reduce(composeTwo, {} as OxfmtConfig)
+  return configs.reduce(composeTwo, {})
 }

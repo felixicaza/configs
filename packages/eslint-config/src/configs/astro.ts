@@ -4,6 +4,8 @@ import { configs as astroPlugin } from 'eslint-plugin-astro'
 import astroDoctorPlugin from '@santi020k/eslint-plugin-astro-doctor'
 import stylisticPlugin from '@stylistic/eslint-plugin'
 
+console.info(astroPlugin.base)
+
 export const astro: Linter.Config[] = [
   ...astroPlugin.base,
   {

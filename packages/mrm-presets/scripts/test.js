@@ -28,8 +28,8 @@ async function main() {
     stdio: 'inherit'
   })
 
-  child.on('error', (err) => {
-    console.error(err)
+  child.on('error', (error) => {
+    console.error(error)
     process.exit(1)
   })
 
@@ -38,7 +38,7 @@ async function main() {
   })
 }
 
-main().catch((err) => {
-  console.error(err)
+main().catch((error) => {
+  console.error(error)
   process.exit(1)
 })
