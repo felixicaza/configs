@@ -5,7 +5,8 @@ minimumReleaseAge: 2880
 trustPolicy: no-downgrade
 strictPeerDependencies: true
 strictDepBuilds: true
-dedupePeers: true
+lockfile:
+   format: v13
 shellEmulator: true
 color: always
 
