@@ -8,6 +8,7 @@ export const yaml: Linter.Config[] = [
     name: 'felixicaza/yaml',
     files: ['**/*.yaml', '**/*.yml'],
     rules: {
+      'yml/max-len': ['error', { code: 120, tabWidth: 3 }],
       'yml/block-mapping-colon-indicator-newline': 'error',
       'yml/block-mapping-question-indicator-newline': 'error',
       'yml/block-mapping': 'error',
