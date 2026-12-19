@@ -60,15 +60,29 @@ export const astro: Linter.Config[] = [
       'astro-doctor': astroDoctorPlugin
     },
     rules: {
+      'astro-doctor/no-astro-component-hydration': 'error',
       'astro-doctor/no-blocking-script': 'error',
+      'astro-doctor/no-browser-globals-in-frontmatter': 'error',
       'astro-doctor/no-client-load-overuse': 'error',
+      'astro-doctor/no-collection-refetch': 'error',
+      'astro-doctor/no-conflicting-image-priority': 'error',
+      'astro-doctor/no-duplicate-navigation-listeners': 'error',
+      'astro-doctor/no-fetch-waterfall': 'error',
+      'astro-doctor/no-hydration-in-loop': 'error',
+      'astro-doctor/no-missing-alt': 'error',
+      'astro-doctor/no-missing-lang': 'error',
+      'astro-doctor/no-non-serializable-island-props': 'error',
+      'astro-doctor/no-prerender-mismatch': 'error',
       'astro-doctor/no-process-env': 'error',
       'astro-doctor/no-public-secret-env': 'error',
       'astro-doctor/no-unprocessed-script-surprises': 'error',
       'astro-doctor/prefer-content-collections': 'error',
       // 'astro-doctor/prefer-env-schema': 'warn', // Invalid rule
       // 'astro-doctor/require-action-input-schema': 'error', // Invalid rule
+      'astro-doctor/require-image-dimensions': 'error',
       'astro-doctor/require-island-fallback': 'error',
+      // 'astro-doctor/require-server-adapter': 'warn', // Invalid rule
+      // 'astro-doctor/require-sitemap-site': 'warn', // Invalid rule
       'astro-doctor/use-astro-image': 'error'
     }
   },
@@ -166,7 +180,7 @@ export const astro: Linter.Config[] = [
       '@stylistic': stylisticPlugin
     },
     rules: {
-      '@stylistic/indent': ['error', 2]
+      '@stylistic/indent': ['error', 2, { jsx: 2 }]
     }
   }
 ]
