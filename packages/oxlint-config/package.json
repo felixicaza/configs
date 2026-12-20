@@ -40,9 +40,9 @@
     "@kamaal111/oxlint-plugin-anti-slop": "0.0.5",
     "@stylistic/eslint-plugin": "6.1.0",
     "eslint-plugin-antfu": "3.3.2",
-    "eslint-plugin-jsdoc": "65.8.6",
+    "eslint-plugin-jsdoc": "65.8.7",
     "eslint-plugin-no-comment-slop": "0.6.1",
-    "import-integrity-lint": "2.1.0",
+    "import-integrity-lint": "3.0.0",
     "oxlint-plugin-complexity": "4.2.0",
     "oxlint-plugin-eslint": "1.98.0"
   },
