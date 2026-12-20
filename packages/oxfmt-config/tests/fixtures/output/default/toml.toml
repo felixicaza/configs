@@ -8,31 +8,24 @@ enabled = true
 
 pi = 3.14159
 
-
 [foo]
-
 b = 1
 
 c = "hello"
 
 a = { answer = 42, valid = true, note = "weird inline table" }
 
-
 "indent" = [1, 2, 3, 4]
-
 
 # random nested values
 [foo.extra]
-
 name = "extra section"
 
 count = 999
 
 tags = ["alpha", "beta", "gamma"]
 
-
 ['a-table']
-
 apple.type = "fruit"
 orange.type = "fruit"
 
@@ -43,22 +36,17 @@ apple.color = "red"
 
 orange.color = "orange"
 
-
 banana.type = "fruit"
 banana.skin = "soft-ish"
 
 banana.color = "yellow"
 
-
 # maybe users or something
 [users]
-
 admin = true
 guest = false
 
-
 [users.profile]
-
 username = "strange_user"
 
 bio = """
@@ -68,20 +56,16 @@ string inside toml
       with ugly spacing
 """
 
-
 # arrays of tables because why not
 
 [[products]]
-
 name = "keyboard"
 
 price = 49.99
 
 tags = ["tech", "input-device"]
 
-
 [[products]]
-
 name = "mouse"
 
 price = 25.50
