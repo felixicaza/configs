@@ -87,7 +87,6 @@ export const stylistic: OxlintConfig = {
     '@stylistic/template-tag-spacing': ['error', 'never'],
     '@stylistic/wrap-iife': ['error', 'any', { functionPrototypeMethods: true }],
     '@stylistic/yield-star-spacing': ['error', 'both']
-    // '@stylistic/func-call-spacing': ['error', 'never'],
-    // '@stylistic/object-property-newline': ['error', { allowMultiplePropertiesPerLine: true }],
+    // '@stylistic/object-property-newline': ['error', { allowMultiplePropertiesPerLine: true }]
   }
 }

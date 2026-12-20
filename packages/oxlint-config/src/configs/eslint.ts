@@ -2,14 +2,11 @@ import type { OxlintConfig, DummyRuleMap } from 'oxlint'
 
 const eslintPortedRules: DummyRuleMap = {
   'eslint-js/camelcase': ['error', { allow: ['^UNSAFE_'], ignoreGlobals: true }],
-  'eslint-js/dot-notation': ['error', { allowKeywords: true }],
   'eslint-js/no-dupe-args': 'error',
   'eslint-js/no-octal-escape': 'error',
   'eslint-js/no-octal': 'error',
   'eslint-js/no-undef-init': 'error',
-  'eslint-js/no-unreachable-loop': 'error',
-  'eslint-js/one-var': ['error', { initialized: 'never' }],
-  'eslint-js/prefer-regex-literals': ['error', { disallowRedundantWrapping: true }]
+  'eslint-js/one-var': ['error', { initialized: 'never' }]
 }
 
 const eslintBuiltInRules: DummyRuleMap = {
@@ -18,6 +15,7 @@ const eslintBuiltInRules: DummyRuleMap = {
   'constructor-super': 'error',
   'default-case-last': 'error',
   'default-param-last': 'error',
+  'dot-notation': ['error', { allowKeywords: true }],
   'for-direction': 'error',
   'func-name-matching': ['error', 'always', { considerPropertyDescriptor: true }],
   'getter-return': 'error',
@@ -98,6 +96,7 @@ const eslintBuiltInRules: DummyRuleMap = {
   'no-unmodified-loop-condition': 'error',
   'no-unneeded-ternary': ['error', { defaultAssignment: false }],
   'no-unreachable': 'error',
+  'no-unreachable-loop': 'error',
   'no-unsafe-finally': 'error',
   'no-unsafe-negation': 'error',
   'no-unsafe-optional-chaining': 'error',
