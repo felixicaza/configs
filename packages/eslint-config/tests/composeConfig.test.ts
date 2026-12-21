@@ -84,8 +84,7 @@ describe('utils/composeConfig', () => {
             semi: 'error'
           }
         }
-      )
-    ).not.toThrow()
+      )).not.toThrow()
 
     const result = composeConfig(
       undefined,
