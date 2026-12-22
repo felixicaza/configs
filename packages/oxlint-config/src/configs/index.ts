@@ -3,6 +3,7 @@ export { typeaware } from './typeaware.ts'
 
 export { antfu } from './antfu.ts'
 export { antiSlop } from './anti-slop.ts'
+export { astro } from './astro.ts'
 export { complexity } from './complexity.ts'
 export { e18e } from './e18e.ts'
 export { eslint } from './eslint.ts'
