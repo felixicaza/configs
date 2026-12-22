@@ -11,6 +11,7 @@ import { afterAll, beforeAll, it } from 'vitest'
 
 const isWindows = process.platform === 'win32'
 const timeout = isWindows ? 300_000 : 60_000
+const maxFixPasses = 10
 
 const testDir = dirname(fileURLToPath(import.meta.url))
 const fixturesInputDir = resolve(testDir, 'fixtures/input')
@@ -33,24 +34,32 @@ afterAll(async(): Promise<void> => {
 runWithConfig('default', {})
 
 runWithConfig('without-presets', {
+  antfu: false,
+  antiSlop: false,
+  noCommentSlop: false,
   stylistic: false,
   jsdoc: false,
+  e18e: false,
   complexity: false,
   imports: false,
+  importIntegrity: false,
   promise: false,
   node: false,
   eslint: false,
   oxc: false,
-  typescript: false
+  typescript: false,
+  unicorn: false
 })
 
 runWithConfig(
   'with-user-config',
-  {},
+  {
+    astro: true
+  },
   [
     {
       rules: {
-        'no-console': 'error'
+        'no-console': ['error', { allow: ['info'] }]
       }
     }
   ]
@@ -69,20 +78,30 @@ function runWithConfig(name: string, options: Options, userConfigs?: UserConfig[
         filter: (src: string): boolean => !src.includes('node_modules')
       })
 
+      const files = await glob('**/*', {
+        cwd: target,
+        onlyFiles: true,
+        ignore: ['node_modules', 'oxlint.config.ts', 'tsconfig.json']
+      })
+
+      if (files.length === 0) {
+        throw new Error(`No fixture files found in ${target}`)
+      }
+
       const configContent = [
         `import { felixicaza } from ${JSON.stringify(configModuleUrl)}`,
         '',
         `export default felixicaza(${
-           JSON.stringify(options, null, 2)
-           }, ${
-           JSON.stringify(userConfigs, null, 2)
-           })`,
+          JSON.stringify(options, null, 2)
+        }, ${
+          JSON.stringify(userConfigs, null, 2)
+        })`,
         ''
       ].join('\n')
 
       await writeFile(join(target, 'oxlint.config.ts'), configContent, 'utf-8')
 
-      const result = await x('oxlint', ['--fix', '--fix-suggestions', '--fix-dangerously', '--ignore-pattern', 'oxlint.config.ts', '.'], {
+      const execOptions = {
         nodeOptions: {
           cwd: target,
           env: {
@@ -90,19 +109,32 @@ function runWithConfig(name: string, options: Options, userConfigs?: UserConfig[
             PATH: [localBinDir, process.env.PATH ?? ''].join(delimiter)
           }
         }
-      })
-
-      if (result.exitCode !== 0) {
-        throw new Error(
-          `oxlint failed (${result.exitCode})\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`
-        )
       }
 
-      const files = await glob('**/*', {
-        cwd: target,
-        onlyFiles: true,
-        ignore: ['node_modules', 'oxlint.config.ts']
-      })
+      async function runFixPass(pass: number): Promise<Awaited<ReturnType<typeof x>>> {
+        const before = await Promise.all(files.map(file => readFile(join(target, file), 'utf-8')))
+
+        const result = await x(
+          'oxlint',
+          ['--fix', '--fix-suggestions', '--fix-dangerously', ...files],
+          execOptions
+        )
+
+        const after = await Promise.all(files.map(file => readFile(join(target, file), 'utf-8')))
+        const changed = before.some((content, index) => content !== after[index])
+
+        if (result.exitCode === 0 || !changed || pass >= maxFixPasses) {
+          return result
+        }
+
+        return runFixPass(pass + 1)
+      }
+
+      const result = await runFixPass(1)
+
+      if (result.exitCode !== 0) {
+        throw new Error(`oxlint failed (${result.exitCode})\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`)
+      }
 
       await Promise.all(
         files.map(async(file: string): Promise<void> => {
