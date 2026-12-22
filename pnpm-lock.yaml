@@ -263,6 +263,7 @@ snapshots:
 				"import-integrity-lint": "3.0.0",
 				"oxlint-plugin-complexity": "4.2.0",
 				"oxlint-plugin-eslint": "1.98.0",
+				"typescript": "npm:@typescript/typescript6@6.0.2",
 			},
 			"devDependencies": {
 				"@felixicaza/tsdown-config": "workspace:*",
@@ -2007,7 +2008,7 @@ snapshots:
 				},
 				"typescript": {
 					"specifier": ">=4.8.4 <6.1.0",
-					"version": "6.0.3",
+					"version": "@typescript/typescript6@6.0.2",
 				},
 			},
 			"dependencies": {
@@ -2932,7 +2933,7 @@ snapshots:
 				},
 				"typescript": {
 					"specifier": "*",
-					"version": "6.0.3",
+					"version": "@typescript/typescript6@6.0.2",
 					"optional": true,
 				},
 			},
@@ -3622,7 +3623,7 @@ snapshots:
 				},
 				"typescript": {
 					"specifier": ">=4.8.4 <6.1.0",
-					"version": "6.0.3",
+					"version": "@typescript/typescript6@6.0.2",
 				},
 			},
 			"dependencies": {
