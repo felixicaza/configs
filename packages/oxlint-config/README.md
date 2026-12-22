@@ -11,7 +11,8 @@ Configuración de Oxlint con opiniones propias para mantener un código limpio y
 ## ✨ Características
 
 - 🧪 Type-Aware Linting habilitado por defecto.
-- 🚀 Soporte completo para JavaScript y TypeScript.
+- 💻 Soporte completo para JavaScript y TypeScript.
+- 🚀 Soporte para Astro.
 - 🚫 Reglas código y comentarios Anti-slop.
 - ⚡ Reglas de buenas prácticas de mordernización y performance.
 - 🔀 Reglas para complejidad ciclomática.
@@ -73,6 +74,7 @@ Un objeto que contiene los presets de configuración a usar. Por defecto, se inc
 
 - `antfu` (boolean) - Habilita o deshabilita el preset de configuración de reglas de Antfu. `true` por defecto.
 - `antiSlop` (boolean) - Habilita o deshabilita el preset de configuración anti-slop. `true` por defecto.
+- `astro` (boolean) - Habilita o deshabilita el preset de configuración de Astro. `false` por defecto.
 - `noCommentSlop` (boolean) - Habilita o deshabilita el preset de configuración de comentarios de código sin slop. `true` por defecto.
 - `stylistic` (boolean) — Habilita o deshabilita el preset de configuración para formato con ESLint Stylistic. `true` por defecto.
 - `jsdoc` (boolean) — Habilita o deshabilita el preset de configuración para comentarios de JSDoc. `true` por defecto.
