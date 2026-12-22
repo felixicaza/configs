@@ -38,7 +38,7 @@
   "devDependencies": {
     "@felixicaza/tsdown-config": "workspace:*",
     "oxfmt": "0.83.0",
-    "tinyexec": "1.5.1",
+    "tinyexec": "1.6.0",
     "tinyglobby": "0.2.17"
   },
   "peerDependencies": {

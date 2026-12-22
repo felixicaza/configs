@@ -50,7 +50,7 @@
   "devDependencies": {
     "@felixicaza/tsdown-config": "workspace:*",
     "oxlint": "1.98.0",
-    "tinyexec": "1.5.1",
+    "tinyexec": "1.6.0",
     "tinyglobby": "0.2.17"
   },
   "peerDependencies": {
