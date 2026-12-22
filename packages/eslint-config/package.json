@@ -56,7 +56,7 @@
     "@eslint/config-inspector": "3.5.0",
     "@felixicaza/tsdown-config": "workspace:*",
     "eslint": "10.17.0",
-    "tinyexec": "1.5.1",
+    "tinyexec": "1.6.0",
     "tinyglobby": "0.2.17"
   },
   "peerDependencies": {
