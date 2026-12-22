@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   antfu,
   antiSlop,
+  astro,
   complexity,
   e18e,
   eslint,
@@ -25,6 +26,7 @@ describe('utils/selectPresetConfigs', () => {
     const result = selectPresetConfigs({
       antfu: false,
       antiSlop: false,
+      astro: false,
       complexity: false,
       e18e: false,
       eslint: false,
@@ -48,6 +50,7 @@ describe('utils/selectPresetConfigs', () => {
     const result = selectPresetConfigs({
       antfu: false,
       antiSlop: false,
+      astro: false,
       complexity: true,
       e18e: false,
       eslint: false,
@@ -71,6 +74,7 @@ describe('utils/selectPresetConfigs', () => {
     const result = selectPresetConfigs({
       antfu: false,
       antiSlop: false,
+      astro: false,
       complexity: false,
       e18e: false,
       eslint: true,
@@ -94,6 +98,7 @@ describe('utils/selectPresetConfigs', () => {
     const result = selectPresetConfigs({
       antfu: true,
       antiSlop: true,
+      astro: true,
       complexity: true,
       e18e: true,
       eslint: true,
@@ -113,6 +118,7 @@ describe('utils/selectPresetConfigs', () => {
     expect(result).toEqual([
       antfu,
       antiSlop,
+      astro,
       noCommentSlop,
       stylistic,
       jsdoc,

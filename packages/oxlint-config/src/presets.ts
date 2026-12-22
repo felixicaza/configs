@@ -4,6 +4,7 @@ import type { Options, PresetName, PresetOptionsMap, ResolvedOptions } from './t
 import {
   antfu,
   antiSlop,
+  astro,
   noCommentSlop,
   stylistic,
   jsdoc,
@@ -29,6 +30,7 @@ type PresetOptionResolvers = {
 export const presetEntries: readonly PresetEntry[] = [
   ['antfu', () => [antfu]],
   ['antiSlop', () => [antiSlop]],
+  ['astro', () => [astro]],
   ['noCommentSlop', () => [noCommentSlop]],
   ['stylistic', () => [stylistic]],
   ['jsdoc', () => [jsdoc]],
@@ -48,6 +50,7 @@ export const presetEntries: readonly PresetEntry[] = [
 export const defaultOptions: Required<Options> = {
   antfu: true,
   antiSlop: true,
+  astro: false,
   noCommentSlop: true,
   stylistic: true,
   jsdoc: true,

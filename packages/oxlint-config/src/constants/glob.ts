@@ -20,7 +20,6 @@ export const GLOB_EXCLUDE: string[] = [
   GLOB_NODE_MODULES,
   ...GLOB_DIST,
   ...GLOB_LOCKFILE,
-  ...ASTRO_FILES,
   '**/output',
   '**/coverage',
   '**/public',

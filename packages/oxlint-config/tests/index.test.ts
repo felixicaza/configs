@@ -5,11 +5,12 @@ import { describe, expect, it } from 'vitest'
 
 import { felixicaza, felixicazaConfig } from '../src/index.ts'
 import { env as expectedEnv } from '../src/configs/env.ts'
-import { GLOB_EXCLUDE } from '../src/constants/glob.ts'
+import { ASTRO_FILES, GLOB_EXCLUDE } from '../src/constants/glob.ts'
 
 const allDisabled: Required<Options> = {
   antfu: false,
   antiSlop: false,
+  astro: false,
   noCommentSlop: false,
   complexity: false,
   eslint: false,
@@ -30,7 +31,7 @@ describe('index public API', () => {
   it('builds default config with env, ignorePatterns and merged preset rules', () => {
     const result = felixicaza()
 
-    expect(result.ignorePatterns).toEqual(GLOB_EXCLUDE)
+    expect(result.ignorePatterns).toEqual([...GLOB_EXCLUDE, ...ASTRO_FILES])
     expect(result.env).toEqual(expectedEnv.env)
 
     expect(result.rules).toMatchObject({
@@ -50,7 +51,7 @@ describe('index public API', () => {
     const result = felixicaza(allDisabled)
 
     expect(result).toMatchObject({
-      ignorePatterns: GLOB_EXCLUDE,
+      ignorePatterns: [...GLOB_EXCLUDE, ...ASTRO_FILES],
       env: expectedEnv.env
     })
 
@@ -77,7 +78,7 @@ describe('index public API', () => {
     const result = felixicaza(allDisabled, [userConfig])
 
     expect(result).toMatchObject({
-      ignorePatterns: [...GLOB_EXCLUDE, 'ignored-by-user/**'],
+      ignorePatterns: [...GLOB_EXCLUDE, ...ASTRO_FILES, 'ignored-by-user/**'],
       env: expectedEnv.env
     })
 

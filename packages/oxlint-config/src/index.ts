@@ -1,7 +1,7 @@
 import type { OxlintConfig } from 'oxlint'
 import type { Options, UserConfig } from './types/index.ts'
 
-import { GLOB_EXCLUDE } from './constants/glob.ts'
+import { ASTRO_FILES, GLOB_EXCLUDE } from './constants/glob.ts'
 import { defaultOptions } from './presets.ts'
 import { env, typeaware } from './configs/index.ts'
 import { composeConfig } from './utils/composeConfig.ts'
@@ -16,7 +16,10 @@ export function felixicaza(options: Options = {}, userConfigs: readonly UserConf
     env,
     typeaware,
     {
-      ignorePatterns: GLOB_EXCLUDE
+      ignorePatterns: [
+        ...GLOB_EXCLUDE,
+        ...(resolved.astro ? [] : ASTRO_FILES)
+      ]
     },
     ...selected,
     ...normalizedUserConfigs
