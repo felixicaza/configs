@@ -23,7 +23,6 @@ export const astro: Linter.Config[] = [
       'astro/prefer-object-class-list': 'error',
       'astro/prefer-split-class-list': ['error', { splitLiteral: true }],
       'astro/sort-attributes': ['error', { type: 'alphabetical', order: 'asc', ignoreCase: true }],
-      'astro/valid-compile': 'error',
 
       'astro/jsx-a11y/alt-text': 'error',
       'astro/jsx-a11y/anchor-ambiguous-text': 'error',
@@ -93,7 +92,6 @@ export const astro: Linter.Config[] = [
       '@stylistic': stylisticPlugin
     },
     rules: {
-      '@stylistic/array-bracket-spacing': ['error', 'never'],
       '@stylistic/arrow-spacing': ['error', { before: true, after: true }],
       '@stylistic/block-spacing': ['error', 'always'],
       '@stylistic/brace-style': ['error', '1tbs', { allowSingleLine: true }],
@@ -123,13 +121,54 @@ export const astro: Linter.Config[] = [
         ImportDeclaration: 1,
         flatTernaryExpressions: false,
         ignoreComments: false,
-        ignoredNodes: ['TemplateLiteral *', 'JSXElement', 'JSXElement > *', 'JSXAttribute', 'JSXIdentifier', 'JSXNamespacedName', 'JSXMemberExpression', 'JSXSpreadAttribute', 'JSXExpressionContainer', 'JSXOpeningElement', 'JSXClosingElement', 'JSXFragment', 'JSXOpeningFragment', 'JSXClosingFragment', 'JSXText', 'JSXEmptyExpression', 'JSXSpreadChild'],
-        offsetTernaryExpressions: true
+        offsetTernaryExpressions: true,
+        jsx: 2
       }],
-      '@stylistic/jsx-one-expression-per-line': ['error', { allow: 'non-jsx' }],
+      '@stylistic/jsx-curly-newline': ['error', {
+        multiline: 'consistent',
+        singleline: 'forbid'
+      }],
+      '@stylistic/jsx-max-props-per-line': ['error', { maximum: 4 }],
+      '@stylistic/jsx-quotes': ['error', 'prefer-double'],
+      '@stylistic/jsx-self-closing-comp': ['error', {
+        component: true,
+        html: true
+      }],
+      '@stylistic/jsx-shorthand-boolean': 'error',
+      '@stylistic/jsx-wrap-multilines': ['error', {
+        declaration: 'parens-new-line',
+        assignment: 'parens-new-line',
+        return: 'parens-new-line',
+        arrow: 'parens-new-line',
+        condition: 'parens-new-line',
+        logical: 'parens-new-line'
+      }],
       '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],
       '@stylistic/keyword-spacing': ['error', { before: true, after: true }],
       '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
+      '@stylistic/list-style': [
+        'error',
+        {
+          singleLine: {
+            spacing: 'never'
+          },
+          multiLine: {
+            minItems: 0
+          },
+          overrides: {
+            '{}': {
+              singleLine: {
+                spacing: 'always'
+              }
+            },
+            '[]': {
+              singleLine: {
+                spacing: 'never'
+              }
+            }
+          }
+        }
+      ],
       '@stylistic/multiline-ternary': ['error', 'always-multiline'],
       '@stylistic/new-parens': 'error',
       '@stylistic/no-extra-parens': ['error', 'functions'],
@@ -148,8 +187,6 @@ export const astro: Linter.Config[] = [
       '@stylistic/no-tabs': 'error',
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-whitespace-before-property': 'error',
-      '@stylistic/object-curly-newline': ['error', { multiline: true, consistent: true }],
-      '@stylistic/object-curly-spacing': ['error', 'always'],
       '@stylistic/operator-linebreak': ['error', 'after', { overrides: { '?': 'before', ':': 'before', '|>': 'before' } }],
       '@stylistic/padded-blocks': ['error', { blocks: 'never', switches: 'never', classes: 'never' }],
       '@stylistic/quote-props': ['error', 'as-needed'],
@@ -171,16 +208,6 @@ export const astro: Linter.Config[] = [
       '@stylistic/template-tag-spacing': ['error', 'never'],
       '@stylistic/wrap-iife': ['error', 'any', { functionPrototypeMethods: true }],
       '@stylistic/yield-star-spacing': ['error', 'both']
-    }
-  },
-  {
-    name: 'felixicaza/astro/internal/style',
-    files: ['**/*.astro/*.js', '**/*.astro/*.ts'],
-    plugins: {
-      '@stylistic': stylisticPlugin
-    },
-    rules: {
-      '@stylistic/indent': ['error', 2, { jsx: 2 }]
     }
   }
 ]
