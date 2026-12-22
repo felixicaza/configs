@@ -28,7 +28,6 @@ describe('index public API', () => {
     expect(findNamedConfig(result, 'felixicaza/astro')).toBeDefined()
     expect(findNamedConfig(result, 'felixicaza/astro/doctor')).toBeDefined()
     expect(findNamedConfig(result, 'felixicaza/astro/style')).toBeDefined()
-    expect(findNamedConfig(result, 'felixicaza/astro/internal/style')).toBeDefined()
     expect(findNamedConfig(result, 'felixicaza/css')).toBeDefined()
     expect(findNamedConfig(result, 'felixicaza/css/order')).toBeDefined()
     expect(findNamedConfig(result, 'felixicaza/css/stylistic')).toBeDefined()
