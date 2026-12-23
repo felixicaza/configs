@@ -14,6 +14,8 @@ export const GLOB_EXCLUDE: string[] = [
   GLOB_NODE_MODULES,
   ...GLOB_DIST,
   ...GLOB_LOCKFILE,
+  '**/.emdash',
+  '**/.intlayer',
   '**/output',
   '**/coverage',
   '**/public',
