@@ -4,11 +4,18 @@ import { configs as astroPlugin } from 'eslint-plugin-astro'
 import astroDoctorPlugin from '@santi020k/eslint-plugin-astro-doctor'
 import stylisticPlugin from '@stylistic/eslint-plugin'
 
+import tsParser from '@typescript-eslint/parser'
+
 export const astro: Linter.Config[] = [
   ...astroPlugin.base,
   {
     name: 'felixicaza/astro',
     files: ['**/*.astro'],
+    languageOptions: {
+      parserOptions: {
+        parser: tsParser
+      }
+    },
     rules: {
       'astro/missing-client-only-directive-value': 'error',
       'astro/no-conflict-set-directives': 'error',
