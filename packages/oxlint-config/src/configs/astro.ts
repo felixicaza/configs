@@ -14,7 +14,13 @@ export const astro: OxlintConfig = {
       files: ['**/*.astro'],
       env: { astro: true },
       plugins: ['typescript'],
-      rules: typescriptRules
+      rules: {
+        ...typescriptRules,
+        '@stylistic/indent': 'off',
+        '@stylistic/no-trailing-spaces': 'off',
+        '@stylistic/no-multiple-empty-lines': 'off',
+        '@stylistic/eol-last': 'off'
+      }
     }
   ]
 }
