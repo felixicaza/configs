@@ -10,12 +10,19 @@ export const GLOB_LOCKFILE: string[] = [
   '**/bun.lockb'
 ]
 
+export const ASTRO_VIRTUAL: string[] = [
+  '**/*.astro/*.js',
+  '**/*.astro/*.ts'
+]
+
 export const GLOB_EXCLUDE: string[] = [
   GLOB_NODE_MODULES,
   ...GLOB_DIST,
   ...GLOB_LOCKFILE,
+  ...ASTRO_VIRTUAL,
   '**/.emdash',
   '**/.intlayer',
+  '**/.cloudflare',
   '**/output',
   '**/coverage',
   '**/public',
